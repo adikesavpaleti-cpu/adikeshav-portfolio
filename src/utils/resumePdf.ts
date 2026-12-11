@@ -153,12 +153,15 @@ export function buildPlaceholderResumePdfBlob(): Blob {
     y -= 14;
     drawText({ text: project.summary, x: 50, y, size: 9.5, gray: 0.25 });
     y -= 14;
+    if (project.liveUrl) {
+      drawText({ text: `Live Demo: ${project.liveUrl}`, x: 50, y, size: 9, gray: 0.35 });
+      y -= 14;
+    }
     if (project.githubUrl) {
       drawText({ text: `GitHub: ${project.githubUrl}`, x: 50, y, size: 9, gray: 0.35 });
-      y -= 18;
-    } else {
-      y -= 6;
+      y -= 14;
     }
+    y -= 4;
   }
 
   // Footer note

@@ -25,6 +25,7 @@ export interface ProjectItem {
   image: string;
   imageAlt: string;
   githubUrl?: string;
+  liveUrl?: string;
   availabilityNote?: string;
 }
 
@@ -164,6 +165,20 @@ export const PROJECTS: ProjectItem[] = [
     image: '/src/assets/images/project_rescreen_cinema_1796359041858.jpg',
     imageAlt: 'Atmospheric dark cinema auditorium illuminated by a warm projector beam representing ReScreen',
     availabilityNote: 'Repository link not yet published',
+  },
+  {
+    id: 'void-club-connect-ai',
+    index: '03',
+    title: 'VOID Club Connect AI',
+    subtitle: 'Student Club Discovery & Campus AI Platform',
+    summary:
+      'A web platform for discovering student clubs at REVA University with tailored recommendations and a campus AI assistant.',
+    overview:
+      'VOID Club Connect AI helps students at REVA University explore campus communities, discover clubs aligned with their interests, and ask questions about the club catalogue through an integrated AI assistant. Available as a live web application.',
+    image: '/src/assets/images/project_void_club_connect_1796961696398.jpg',
+    imageAlt:
+      'Moody dark university collaborative space illuminated by warm amber lamps representing VOID Club Connect AI',
+    liveUrl: 'https://void-club-connect-ai.vercel.app/',
   },
 ];
 

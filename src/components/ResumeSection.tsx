@@ -124,7 +124,9 @@ export function ResumeSection() {
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
                   <dt className="text-zinc-500">Projects Listed</dt>
-                  <dd className="text-right text-zinc-200">Todo App, ReScreen</dd>
+                  <dd className="text-right text-zinc-200">
+                    {PROJECTS.map((project) => project.title).join(', ')}
+                  </dd>
                 </div>
               </dl>
             </div>
@@ -231,6 +233,11 @@ export function ResumeSection() {
                           {project.title} — {project.subtitle}
                         </p>
                         <p className="mt-0.5 text-xs text-zinc-700">{project.summary}</p>
+                        {project.liveUrl ? (
+                          <p className="mt-0.5 font-mono text-[11px] text-zinc-600">
+                            {project.liveUrl}
+                          </p>
+                        ) : null}
                         {project.githubUrl ? (
                           <p className="mt-0.5 font-mono text-[11px] text-zinc-600">
                             {project.githubUrl}

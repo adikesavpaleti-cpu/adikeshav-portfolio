@@ -143,16 +143,32 @@ export function ProjectsSection() {
                     View Details
                   </button>
 
-                  {project.githubUrl ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-white/15 bg-[#16161C] px-4 py-2 text-sm font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#F2B705] hover:text-[#F2B705]"
-                    >
-                      <span>View on GitHub</span>
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
+                  {project.liveUrl || project.githubUrl ? (
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {project.liveUrl ? (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-white/15 bg-[#16161C] px-4 py-2 text-sm font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#F2B705] hover:text-[#F2B705]"
+                        >
+                          <span>Live Demo</span>
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                      ) : null}
+
+                      {project.githubUrl ? (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-white/15 bg-[#16161C] px-4 py-2 text-sm font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#F2B705] hover:text-[#F2B705]"
+                        >
+                          <span>View on GitHub</span>
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                      ) : null}
+                    </div>
                   ) : (
                     <span className="text-xs text-zinc-500">
                       {project.availabilityNote}
@@ -217,16 +233,36 @@ export function ProjectsSection() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6">
-                {selectedProject.githubUrl ? (
-                  <a
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#F2B705] px-5 py-2.5 text-sm font-semibold text-[#070709] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#FFD043]"
-                  >
-                    <span>Open GitHub Repository</span>
-                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
+                {selectedProject.liveUrl || selectedProject.githubUrl ? (
+                  <div className="flex flex-wrap items-center gap-3">
+                    {selectedProject.liveUrl ? (
+                      <a
+                        href={selectedProject.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#F2B705] px-5 py-2.5 text-sm font-semibold text-[#070709] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#FFD043]"
+                      >
+                        <span>Open Live Demo</span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    ) : null}
+
+                    {selectedProject.githubUrl ? (
+                      <a
+                        href={selectedProject.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={
+                          selectedProject.liveUrl
+                            ? 'inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 bg-[#16161C] px-5 py-2.5 text-sm font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#F2B705] hover:text-[#F2B705]'
+                            : 'inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#F2B705] px-5 py-2.5 text-sm font-semibold text-[#070709] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#FFD043]'
+                        }
+                      >
+                        <span>Open GitHub Repository</span>
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
                 ) : (
                   <p className="text-sm text-zinc-400">
                     {selectedProject.availabilityNote}
