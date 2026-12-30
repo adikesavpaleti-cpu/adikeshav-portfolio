@@ -49,8 +49,25 @@ export default function App() {
       }
     );
 
+    const handleScrollBounds = () => {
+      if (window.scrollY < 48) {
+        setActiveSection('home');
+        return;
+      }
+      const reachedBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
+      if (reachedBottom) {
+        setActiveSection('contact');
+      }
+    };
+
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    window.addEventListener('scroll', handleScrollBounds, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', handleScrollBounds);
+    };
   }, []);
 
   return (

@@ -70,10 +70,14 @@ export function HeroSection() {
       id="home"
       className="relative overflow-hidden scroll-mt-16 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20"
     >
-      {/* Subtle ambient charcoal-indigo radial glow */}
+      {/* Subtle ambient background lighting & minimal grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-40 mx-auto h-[420px] max-w-4xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.16),rgba(56,189,248,0.04)_45%,transparent_75%)] blur-3xl"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_20%,#000_40%,transparent_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-36 mx-auto h-[380px] max-w-3xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.16),rgba(129,140,248,0.05)_45%,transparent_75%)] blur-3xl"
       />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
@@ -102,15 +106,19 @@ export function HeroSection() {
                 </span>
               </div>
 
-              <h1 className="mt-6 font-display text-[clamp(2.75rem,5.5vw,4.5rem)] font-bold leading-[1.03] tracking-tight text-zinc-50">
+              <h1 className="mt-6 font-display text-[clamp(2.4rem,4.8vw,3.9rem)] font-bold leading-[1.06] tracking-tight text-zinc-50">
                 {PROFILE.heroHeadline}
               </h1>
 
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-200 sm:text-xl">
+              <p className="mt-3 font-display text-base font-medium tracking-tight text-indigo-300 sm:text-lg">
+                {PROFILE.heroTitle}
+              </p>
+
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
                 {PROFILE.heroLead}
               </p>
 
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-400">
+              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
                 Self-motivated undergraduate focused on building practical software, strengthening computer science fundamentals, and exploring modern AI and web technologies.
               </p>
             </div>
@@ -119,9 +127,9 @@ export function HeroSection() {
               <div className="flex flex-wrap items-center gap-3.5">
                 <a
                   href="#projects"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#6366F1] px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 shadow-[0_10px_28px_-10px_rgba(99,102,241,0.75)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#7578F7]"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#6366F1] px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 shadow-[0_10px_28px_-10px_rgba(99,102,241,0.7)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#7578F7]"
                 >
-                  <span>View Projects</span>
+                  <span>Explore My Work</span>
                   <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
                 </a>
 
@@ -135,7 +143,7 @@ export function HeroSection() {
                 </button>
               </div>
 
-              {/* Direct Recruiter Quick Links */}
+              {/* Direct Recruiter Links: GitHub, LinkedIn, Email */}
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-400">
                 <a
                   href={CONTACT.githubUrl}
@@ -182,7 +190,7 @@ export function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Right Column: Editorial Profile Image Card */}
+          {/* Right Column: Subtle Abstract Visual + Portrait Slot */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -204,7 +212,7 @@ export function HeroSection() {
                   referrerPolicy="no-referrer"
                   decoding="async"
                   onError={() => setBackdropError(true)}
-                  className="absolute inset-0 h-full w-full object-cover opacity-75"
+                  className="absolute inset-0 h-full w-full object-cover opacity-70"
                 />
               ) : (
                 <div
@@ -212,6 +220,19 @@ export function HeroSection() {
                   className="absolute inset-0 bg-gradient-to-br from-[#171B28] via-[#10131C] to-[#0B0D12]"
                 />
               )}
+
+              {/* Subtle abstract concentric rings overlay when no custom photo is previewed */}
+              {!previewPhotoUrl ? (
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 400 400"
+                  className="pointer-events-none absolute inset-0 h-full w-full opacity-30"
+                >
+                  <circle cx="200" cy="190" r="84" fill="none" stroke="#818CF8" strokeOpacity="0.35" strokeWidth="1" />
+                  <circle cx="200" cy="190" r="132" fill="none" stroke="#6366F1" strokeOpacity="0.22" strokeWidth="1" strokeDasharray="4 6" />
+                  <circle cx="200" cy="190" r="178" fill="none" stroke="#FFFFFF" strokeOpacity="0.08" strokeWidth="1" />
+                </svg>
+              ) : null}
 
               {/* Measured scrim ensuring WCAG AA contrast for overlaid typography */}
               <div
@@ -234,7 +255,7 @@ export function HeroSection() {
               {/* Center monogram placeholder when no custom photo is previewed */}
               {!previewPhotoUrl ? (
                 <div className="relative z-10 flex flex-col items-center justify-center px-6 py-10 text-center">
-                  <div className="flex h-24 w-24 items-center justify-center rounded-full border border-indigo-300/25 bg-[#0B0D12]/75 shadow-[0_0_40px_-10px_rgba(99,102,241,0.45)] backdrop-blur-sm">
+                  <div className="flex h-24 w-24 items-center justify-center rounded-full border border-indigo-300/25 bg-[#0B0D12]/80 shadow-[0_0_40px_-10px_rgba(99,102,241,0.45)] backdrop-blur-sm">
                     <User className="h-9 w-9 text-indigo-200" aria-hidden="true" />
                   </div>
                   <p className="mt-4 font-display text-2xl font-semibold tracking-tight text-zinc-100">
@@ -326,7 +347,7 @@ export function HeroSection() {
         aria-hidden="true"
         className="mt-14 overflow-hidden border-y border-white/[0.06] bg-white/[0.01] py-3.5"
       >
-        <div className="animate-editorial-marquee flex w-max items-center gap-8 whitespace-nowrap text-sm text-zinc-500">
+        <div className="animate-editorial-marquee flex w-max items-center gap-8 whitespace-nowrap text-sm text-zinc-500 hover:[animation-play-state:paused]">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map(
             (item, idx) => (
               <span key={`${item}-${idx}`} className="inline-flex items-center gap-8">

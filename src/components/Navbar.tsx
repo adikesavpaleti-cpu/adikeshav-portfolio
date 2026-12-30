@@ -20,8 +20,18 @@ export function Navbar({ activeSection }: NavbarProps) {
       }
     };
 
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setMobileMenuOpen(false);
+      }
+    };
+
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
   }, [mobileMenuOpen]);
 
   const handleNavClick = () => {
@@ -46,7 +56,7 @@ export function Navbar({ activeSection }: NavbarProps) {
         </a>
 
         {/* Single-line navigation links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-7">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-4 lg:gap-6">
           {NAV_LINKS.map((link) => {
             const sectionId = link.href.slice(1);
             const isActive = activeSection === sectionId;
@@ -75,7 +85,12 @@ export function Navbar({ activeSection }: NavbarProps) {
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="#contact"
-            className="hidden md:inline-flex items-center justify-center rounded-lg bg-[#6366F1] px-4 py-2 text-sm font-semibold text-white whitespace-nowrap shrink-0 shadow-[0_6px_20px_-6px_rgba(99,102,241,0.6)] transition-all duration-150 hover:bg-[#7578F7]"
+            aria-current={activeSection === 'contact' ? 'location' : undefined}
+            className={`hidden md:inline-flex items-center justify-center rounded-lg bg-[#6366F1] px-4 py-2 text-sm font-semibold text-white whitespace-nowrap shrink-0 shadow-[0_6px_20px_-6px_rgba(99,102,241,0.6)] transition-all duration-150 hover:bg-[#7578F7] ${
+              activeSection === 'contact'
+                ? 'ring-2 ring-indigo-300/70 ring-offset-2 ring-offset-[#0B0D12]'
+                : ''
+            }`}
           >
             Contact
           </a>

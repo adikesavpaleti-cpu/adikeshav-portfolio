@@ -16,6 +16,12 @@ export function Footer() {
 
         <div className="flex flex-wrap items-center gap-6 text-xs text-zinc-400">
           <a
+            href="#resume"
+            className="transition-colors duration-150 hover:text-zinc-100"
+          >
+            Resume
+          </a>
+          <a
             href={`mailto:${CONTACT.email}`}
             className="transition-colors duration-150 hover:text-zinc-100"
           >

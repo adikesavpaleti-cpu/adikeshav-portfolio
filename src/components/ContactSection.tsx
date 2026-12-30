@@ -155,7 +155,7 @@ export function ContactSection() {
                 <div className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
                   <a
                     href={`mailto:${CONTACT.email}`}
-                    className="font-mono text-sm text-zinc-100 underline decoration-white/20 underline-offset-4 transition-colors duration-150 hover:text-indigo-300 hover:decoration-indigo-400"
+                    className="font-mono text-sm text-zinc-100 break-all underline decoration-white/20 underline-offset-4 transition-colors duration-150 hover:text-indigo-300 hover:decoration-indigo-400"
                   >
                     {CONTACT.email}
                   </a>

@@ -45,7 +45,8 @@ export const PROFILE = {
   university: 'REVA University',
   location: 'Bengaluru',
   expectedGraduation: '2029',
-  heroHeadline: 'Adikeshav M',
+  heroHeadline: "Hi, I'm Adikeshav M.",
+  heroTitle: 'Computer Science Student | AI & ML Enthusiast | Developer',
   heroLead:
     'B.Tech Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning at REVA University, Bengaluru.',
   heroPortraitBackdrop: '/src/assets/images/hero_studio_backdrop_1796359041739.jpg',
@@ -224,10 +225,10 @@ export const CONTACT = {
 };
 
 export const NAV_LINKS = [
+  { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Education', href: '#education' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Certifications', href: '#certifications' },
-  { label: 'Resume', href: '#resume' },
 ] as const;

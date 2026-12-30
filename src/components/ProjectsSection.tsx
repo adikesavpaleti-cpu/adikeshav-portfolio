@@ -134,7 +134,7 @@ export function ProjectsSection() {
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-4">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
@@ -170,7 +170,7 @@ export function ProjectsSection() {
                       ) : null}
                     </div>
                   ) : (
-                    <span className="text-xs text-zinc-500">
+                    <span className="text-xs text-zinc-400">
                       {project.availabilityNote}
                     </span>
                   )}
