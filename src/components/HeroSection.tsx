@@ -20,22 +20,22 @@ const MARQUEE_ITEMS = [
 
 function ObsidianTitaniumArtwork() {
   return (
-    <div className="glass-card relative flex min-h-[380px] h-full w-full flex-col justify-between overflow-hidden rounded-3xl lg:min-h-[450px]">
-      {/* Deep black-titanium backdrop & diagonal specular reflection */}
+    <div className="glass-card relative flex min-h-[390px] h-full w-full flex-col justify-between overflow-hidden rounded-3xl lg:min-h-[460px]">
+      {/* Deep black-titanium backdrop & diagonal champagne-gold reflections */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(214,184,117,0.12),rgba(20,22,26,0.92)_58%,#08090B_100%)]"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(214,184,117,0.14),rgba(20,22,26,0.94)_58%,#08090B_100%)]"
       />
       <div
         aria-hidden="true"
-        className="animate-sheen-pulse pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[radial-gradient(circle_at_center,rgba(242,216,154,0.16),rgba(168,117,66,0.06)_50%,transparent_72%)] blur-2xl"
+        className="animate-sheen-pulse pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[radial-gradient(circle_at_center,rgba(242,216,154,0.18),rgba(168,117,66,0.06)_50%,transparent_72%)] blur-2xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(125deg,transparent_32%,rgba(242,216,154,0.06)_48%,transparent_64%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(125deg,transparent_28%,rgba(242,216,154,0.07)_48%,transparent_66%)]"
       />
 
-      {/* Top floating specification bar */}
+      {/* Top floating minimal glass specification pills */}
       <div className="relative z-10 flex items-center justify-between px-5 pt-5">
         <span className="glass-pill rounded-full px-3 py-1 font-mono text-[11px] tracking-wide text-[#F2D89A]">
           AM · AI &amp; ML
@@ -45,142 +45,222 @@ function ObsidianTitaniumArtwork() {
         </span>
       </div>
 
-      {/* Abstract 3D Black-Titanium Geometric Sculpture & Metallic Gold Rings */}
-      <div className="relative z-10 flex flex-1 items-center justify-center px-6 py-6">
+      {/* Minimal floating translucent glass element (top-right accent plate) */}
+      <div
+        aria-hidden="true"
+        className="glass-pill animate-orb-drift pointer-events-none absolute top-16 right-6 z-10 hidden h-12 w-24 rounded-2xl border-[#D6B875]/20 sm:block"
+      />
+      {/* Minimal floating translucent glass element (bottom-left accent plate) */}
+      <div
+        aria-hidden="true"
+        className="glass-pill animate-orb-drift-slow pointer-events-none absolute bottom-24 left-6 z-10 hidden h-10 w-16 rounded-xl border-[#D6B875]/20 sm:block"
+      />
+
+      {/* Abstract 3D Black-Titanium & Metallic Gold Geometric Composition */}
+      <div className="relative z-10 flex flex-1 items-center justify-center px-4 py-4">
         <svg
           aria-hidden="true"
-          viewBox="0 0 420 420"
-          className="h-full max-h-[310px] w-full max-w-[310px] drop-shadow-[0_24px_48px_rgba(0,0,0,0.85)]"
+          viewBox="0 0 440 420"
+          className="h-full max-h-[320px] w-full max-w-[330px] drop-shadow-[0_26px_52px_rgba(0,0,0,0.88)]"
         >
           <defs>
             <linearGradient id="gold-ring-main" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#F2D89A" stopOpacity="0.95" />
-              <stop offset="50%" stopColor="#D6B875" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#A87542" stopOpacity="0.2" />
+              <stop offset="52%" stopColor="#D6B875" stopOpacity="0.58" />
+              <stop offset="100%" stopColor="#A87542" stopOpacity="0.22" />
             </linearGradient>
             <linearGradient id="gold-ring-subtle" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#F2D89A" stopOpacity="0.6" />
-              <stop offset="60%" stopColor="#A87542" stopOpacity="0.25" />
+              <stop offset="0%" stopColor="#F2D89A" stopOpacity="0.65" />
+              <stop offset="55%" stopColor="#A87542" stopOpacity="0.28" />
               <stop offset="100%" stopColor="#D6B875" stopOpacity="0.06" />
             </linearGradient>
+            <linearGradient id="gold-liquid-wave" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stopColor="#A87542" stopOpacity="0" />
+              <stop offset="30%" stopColor="#D6B875" stopOpacity="0.32" />
+              <stop offset="55%" stopColor="#F2D89A" stopOpacity="0.55" />
+              <stop offset="80%" stopColor="#D6B875" stopOpacity="0.24" />
+              <stop offset="100%" stopColor="#A87542" stopOpacity="0" />
+            </linearGradient>
             <linearGradient id="titanium-facet-light" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#262A33" />
+              <stop offset="0%" stopColor="#2B303A" />
               <stop offset="55%" stopColor="#14161A" />
               <stop offset="100%" stopColor="#08090B" />
             </linearGradient>
             <linearGradient id="titanium-facet-dark" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#191C22" />
+              <stop offset="0%" stopColor="#1A1D24" />
               <stop offset="100%" stopColor="#060709" />
             </linearGradient>
+            <linearGradient id="gold-prism-facet" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#F2D89A" stopOpacity="0.88" />
+              <stop offset="55%" stopColor="#D6B875" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#A87542" stopOpacity="0.25" />
+            </linearGradient>
             <linearGradient id="titanium-facet-edge" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#F2D89A" stopOpacity="0.7" />
-              <stop offset="50%" stopColor="#D6B875" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#A87542" stopOpacity="0.1" />
+              <stop offset="0%" stopColor="#F2D89A" stopOpacity="0.78" />
+              <stop offset="50%" stopColor="#D6B875" stopOpacity="0.3" />
+              <stop offset="100%" stopColor="#A87542" stopOpacity="0.12" />
             </linearGradient>
             <radialGradient id="core-gold-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#F2D89A" stopOpacity="0.35" />
-              <stop offset="55%" stopColor="#D6B875" stopOpacity="0.08" />
+              <stop offset="0%" stopColor="#F2D89A" stopOpacity="0.4" />
+              <stop offset="52%" stopColor="#D6B875" stopOpacity="0.1" />
               <stop offset="100%" stopColor="#08090B" stopOpacity="0" />
             </radialGradient>
           </defs>
 
           {/* Warm ambient core glow */}
-          <circle cx="210" cy="210" r="150" fill="url(#core-gold-glow)" />
+          <circle cx="220" cy="210" r="158" fill="url(#core-gold-glow)" />
+
+          {/* Subtle metallic liquid waves */}
+          <path
+            d="M 20 265 C 105 225, 165 305, 245 255 C 315 212, 365 268, 425 235"
+            fill="none"
+            stroke="url(#gold-liquid-wave)"
+            strokeWidth="1.4"
+          />
+          <path
+            d="M 15 285 C 110 245, 175 322, 260 272 C 330 232, 375 284, 430 255"
+            fill="none"
+            stroke="url(#gold-liquid-wave)"
+            strokeWidth="0.9"
+            opacity="0.65"
+          />
+          <path
+            d="M 25 148 C 98 182, 162 118, 242 152 C 314 182, 362 126, 420 156"
+            fill="none"
+            stroke="url(#gold-liquid-wave)"
+            strokeWidth="1"
+            opacity="0.5"
+          />
 
           {/* Outer precision hairline ring */}
           <circle
-            cx="210"
+            cx="220"
             cy="210"
-            r="168"
+            r="170"
             fill="none"
-            stroke="rgba(214, 184, 117, 0.14)"
+            stroke="rgba(214, 184, 117, 0.16)"
             strokeWidth="1"
             strokeDasharray="3 8"
           />
 
-          {/* Tilted 3D metallic gold orbital rings */}
-          <g transform="rotate(-24 210 210)">
+          {/* Tilted 3D metallic gold circular rings */}
+          <g transform="rotate(-24 220 210)">
             <ellipse
-              cx="210"
+              cx="220"
               cy="210"
-              rx="156"
+              rx="162"
               ry="58"
               fill="none"
               stroke="url(#gold-ring-main)"
-              strokeWidth="1.6"
+              strokeWidth="1.75"
             />
           </g>
-          <g transform="rotate(32 210 210)">
+          <g transform="rotate(32 220 210)">
             <ellipse
-              cx="210"
+              cx="220"
               cy="210"
-              rx="142"
+              rx="146"
               ry="48"
               fill="none"
               stroke="url(#gold-ring-subtle)"
-              strokeWidth="1.25"
+              strokeWidth="1.3"
+            />
+          </g>
+          <circle
+            cx="220"
+            cy="210"
+            r="116"
+            fill="none"
+            stroke="rgba(242, 216, 154, 0.18)"
+            strokeWidth="1"
+          />
+
+          {/* Central 3D faceted black-titanium monolith */}
+          <polygon
+            points="220,70 124,164 220,206"
+            fill="url(#titanium-facet-light)"
+            stroke="url(#titanium-facet-edge)"
+            strokeWidth="1.1"
+          />
+          <polygon
+            points="220,70 316,164 220,206"
+            fill="url(#titanium-facet-dark)"
+            stroke="rgba(214, 184, 117, 0.38)"
+            strokeWidth="1.1"
+          />
+          <polygon
+            points="124,164 156,270 220,206"
+            fill="#111318"
+            stroke="rgba(242, 216, 154, 0.28)"
+            strokeWidth="0.95"
+          />
+          <polygon
+            points="316,164 284,270 220,206"
+            fill="#0A0B0E"
+            stroke="rgba(168, 117, 66, 0.32)"
+            strokeWidth="0.95"
+          />
+          <polygon
+            points="156,270 220,348 220,206"
+            fill="#14161A"
+            stroke="rgba(214, 184, 117, 0.24)"
+            strokeWidth="0.95"
+          />
+          <polygon
+            points="284,270 220,348 220,206"
+            fill="#08090B"
+            stroke="rgba(214, 184, 117, 0.18)"
+            strokeWidth="0.95"
+          />
+          <line
+            x1="220"
+            y1="70"
+            x2="220"
+            y2="348"
+            stroke="url(#gold-ring-main)"
+            strokeWidth="1.3"
+          />
+
+          {/* Floating metallic gold geometric prism (top-left) */}
+          <g transform="translate(88 92)">
+            <polygon points="0,-20 18,0 0,20" fill="url(#gold-prism-facet)" />
+            <polygon
+              points="0,-20 -18,0 0,20"
+              fill="rgba(168, 117, 66, 0.38)"
+              stroke="#F2D89A"
+              strokeOpacity="0.6"
+              strokeWidth="0.9"
             />
           </g>
 
-          {/* Central 3D faceted black-titanium monolith */}
-          {/* Top-left illuminated titanium facet */}
-          <polygon
-            points="210,74 118,166 210,206"
-            fill="url(#titanium-facet-light)"
-            stroke="url(#titanium-facet-edge)"
-            strokeWidth="1"
-          />
-          {/* Top-right shadow titanium facet */}
-          <polygon
-            points="210,74 302,166 210,206"
-            fill="url(#titanium-facet-dark)"
-            stroke="rgba(214, 184, 117, 0.35)"
-            strokeWidth="1"
-          />
-          {/* Mid-left reflective ridge */}
-          <polygon
-            points="118,166 150,268 210,206"
-            fill="#111318"
-            stroke="rgba(242, 216, 154, 0.25)"
-            strokeWidth="0.9"
-          />
-          {/* Mid-right obsidian facet */}
-          <polygon
-            points="302,166 270,268 210,206"
-            fill="#0A0B0E"
-            stroke="rgba(168, 117, 66, 0.28)"
-            strokeWidth="0.9"
-          />
-          {/* Bottom-left lower facet */}
-          <polygon
-            points="150,268 210,344 210,206"
-            fill="#14161A"
-            stroke="rgba(214, 184, 117, 0.22)"
-            strokeWidth="0.9"
-          />
-          {/* Bottom-right deep obsidian facet */}
-          <polygon
-            points="270,268 210,344 210,206"
-            fill="#08090B"
-            stroke="rgba(214, 184, 117, 0.16)"
-            strokeWidth="0.9"
-          />
+          {/* Floating black-titanium shard (bottom-right) */}
+          <g transform="translate(348 292)">
+            <polygon
+              points="0,-22 18,2 0,22"
+              fill="#14161A"
+              stroke="#D6B875"
+              strokeOpacity="0.45"
+              strokeWidth="0.9"
+            />
+            <polygon
+              points="0,-22 -18,2 0,22"
+              fill="#08090B"
+              stroke="#A87542"
+              strokeOpacity="0.35"
+              strokeWidth="0.9"
+            />
+          </g>
 
-          {/* Metallic gold spine reflection */}
-          <line
-            x1="210"
-            y1="74"
-            x2="210"
-            y2="344"
-            stroke="url(#gold-ring-main)"
-            strokeWidth="1.2"
-          />
-
-          {/* Specular node accents */}
-          <circle cx="210" cy="74" r="3" fill="#F2D89A" />
-          <circle cx="210" cy="206" r="4" fill="#D6B875" fillOpacity="0.9" />
-          <circle cx="118" cy="166" r="2.2" fill="#D6B875" fillOpacity="0.7" />
-          <circle cx="302" cy="166" r="2.2" fill="#A87542" fillOpacity="0.7" />
+          {/* Soft golden particles & specular vertices */}
+          <circle cx="220" cy="70" r="3.2" fill="#F2D89A" />
+          <circle cx="220" cy="206" r="4.2" fill="#D6B875" fillOpacity="0.92" />
+          <circle cx="124" cy="164" r="2.2" fill="#D6B875" fillOpacity="0.75" />
+          <circle cx="316" cy="164" r="2.2" fill="#A87542" fillOpacity="0.75" />
+          <circle cx="72" cy="222" r="2" fill="#F2D89A" fillOpacity="0.65" />
+          <circle cx="364" cy="118" r="2.4" fill="#D6B875" fillOpacity="0.7" />
+          <circle cx="132" cy="322" r="1.8" fill="#F2D89A" fillOpacity="0.55" />
+          <circle cx="308" cy="84" r="1.6" fill="#F2D89A" fillOpacity="0.5" />
+          <circle cx="384" cy="206" r="1.5" fill="#D6B875" fillOpacity="0.45" />
         </svg>
       </div>
 
@@ -361,7 +441,7 @@ export function HeroSection() {
             </div>
           </motion.div>
 
-          {/* Right Column: Abstract 3D Black-Titanium Geometric Artwork */}
+          {/* Right Column: Abstract 3D Black-Titanium & Gold Geometric Artwork */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}

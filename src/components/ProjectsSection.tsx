@@ -18,17 +18,17 @@ function ProjectVisual({
   if (imageFailed) {
     return (
       <div
-        className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#171B26] via-[#11141C] to-[#0B0D12] p-8 text-center ${className}`}
+        className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#1B1D22] via-[#14161A] to-[#08090B] p-8 text-center ${className}`}
       >
         {project.id === 'rescreen' ? (
-          <Film className="h-9 w-9 text-indigo-400" aria-hidden="true" />
+          <Film className="h-9 w-9 text-[#D6B875]" aria-hidden="true" />
         ) : (
-          <Layers className="h-9 w-9 text-indigo-400" aria-hidden="true" />
+          <Layers className="h-9 w-9 text-[#D6B875]" aria-hidden="true" />
         )}
-        <p className="mt-3 font-display text-lg font-semibold text-zinc-100">
+        <p className="mt-3 font-display text-lg font-semibold text-[#F5F1E8]">
           {project.title}
         </p>
-        <p className="mt-1 text-xs text-zinc-400">{project.subtitle}</p>
+        <p className="mt-1 text-xs text-[#A1A1AA]">{project.subtitle}</p>
       </div>
     );
   }
@@ -94,25 +94,25 @@ export function ProjectsSection() {
                 delay: idx * 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="portfolio-card-interactive group flex flex-col overflow-hidden rounded-2xl hover:-translate-y-0.5"
+              className="glass-card-interactive group flex flex-col overflow-hidden rounded-2xl hover:-translate-y-0.5"
             >
               {/* Media-first 4:3 visual */}
               <button
                 type="button"
                 onClick={() => setSelectedProject(project)}
                 aria-label={`Open details for ${project.title}`}
-                className="relative aspect-[4/3] w-full overflow-hidden bg-[#090B10] text-left focus-visible:outline-offset-[-3px]"
+                className="relative aspect-[4/3] w-full overflow-hidden bg-[#08090B] text-left focus-visible:outline-offset-[-3px]"
               >
                 <ProjectVisual project={project} />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0D12]/85 via-black/20 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08090B]/90 via-black/20 to-transparent"
                 />
-                <div className="absolute right-5 bottom-4 left-5 flex items-center justify-between text-xs text-zinc-200">
-                  <span className="glass-pill rounded-md px-2 py-0.5 font-mono text-indigo-200 tabular-nums">
+                <div className="absolute right-5 bottom-4 left-5 flex items-center justify-between text-xs text-[#F5F1E8]/85">
+                  <span className="glass-pill rounded-md px-2 py-0.5 font-mono text-[#F2D89A] tabular-nums">
                     {project.index}
                   </span>
-                  <span className="transition-colors duration-150 group-hover:text-indigo-300">
+                  <span className="transition-colors duration-150 group-hover:text-[#F2D89A]">
                     Inspect project
                   </span>
                 </div>
@@ -121,24 +121,24 @@ export function ProjectsSection() {
               {/* Editorial content */}
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
-                  <p className="text-xs font-medium text-indigo-300/90">
+                  <p className="text-xs font-medium text-[#D6B875]">
                     {project.subtitle}
                   </p>
 
-                  <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-zinc-50 sm:text-2xl">
+                  <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-[#F5F1E8] sm:text-2xl">
                     {project.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                  <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">
                     {project.summary}
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-4">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#D6B875]/15 pt-4">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex min-h-10 items-center text-sm font-medium text-zinc-300 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-indigo-300"
+                    className="inline-flex min-h-10 items-center text-sm font-medium text-[#F5F1E8]/85 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#F2D89A]"
                   >
                     View Details
                   </button>
@@ -150,10 +150,13 @@ export function ProjectsSection() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#6366F1] px-3.5 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#7578F7]"
+                          className="btn-gold-primary group/btn inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0"
                         >
                           <span>Live Demo</span>
-                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          <ExternalLink
+                            className="h-3.5 w-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
                         </a>
                       ) : null}
 
@@ -162,15 +165,18 @@ export function ProjectsSection() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="glass-pill inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-indigo-400/50 hover:text-indigo-200"
+                          className="btn-glass-secondary group/btn inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0"
                         >
                           <span>GitHub</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
                         </a>
                       ) : null}
                     </div>
                   ) : (
-                    <span className="text-xs text-zinc-400">
+                    <span className="text-xs text-[#A1A1AA]">
                       {project.availabilityNote}
                     </span>
                   )}
@@ -192,30 +198,30 @@ export function ProjectsSection() {
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="portfolio-card relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border-white/15"
+            className="glass-card relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border-[#D6B875]/25"
           >
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#090B10]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#08090B]">
               <ProjectVisual project={selectedProject} lazy={false} />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11141C] via-black/25 to-black/30"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#14161A] via-black/25 to-black/30"
               />
               <button
                 type="button"
                 aria-label="Close project details"
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 bg-black/70 text-zinc-100 transition-colors duration-150 hover:border-white/40 hover:bg-black"
+                className="absolute top-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#D6B875]/30 bg-black/70 text-[#F5F1E8] transition-colors duration-150 hover:border-[#F2D89A] hover:bg-black"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             <div className="p-6 sm:p-8">
-              <p className="text-xs text-zinc-400">
-                <span className="font-mono text-indigo-300 tabular-nums">
+              <p className="text-xs text-[#A1A1AA]">
+                <span className="font-mono text-[#F2D89A] tabular-nums">
                   {selectedProject.index}
                 </span>
-                <span aria-hidden="true" className="mx-2 text-zinc-600">
+                <span aria-hidden="true" className="mx-2 text-[#A87542]/70">
                   ·
                 </span>
                 <span>{selectedProject.subtitle}</span>
@@ -223,16 +229,16 @@ export function ProjectsSection() {
 
               <h3
                 id="project-modal-title"
-                className="mt-2 font-display text-3xl font-semibold tracking-tight text-zinc-50"
+                className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#F5F1E8]"
               >
                 {selectedProject.title}
               </h3>
 
-              <p className="mt-4 text-base leading-relaxed text-zinc-300">
+              <p className="mt-4 text-base leading-relaxed text-[#F5F1E8]/85">
                 {selectedProject.overview}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#D6B875]/15 pt-6">
                 {selectedProject.liveUrl || selectedProject.githubUrl ? (
                   <div className="flex flex-wrap items-center gap-3">
                     {selectedProject.liveUrl ? (
@@ -240,10 +246,13 @@ export function ProjectsSection() {
                         href={selectedProject.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#6366F1] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#7578F7]"
+                        className="btn-gold-primary group/btn inline-flex min-h-11 items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0"
                       >
                         <span>Open Live Demo</span>
-                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                        <ExternalLink
+                          className="h-4 w-4 transition-transform duration-150 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
                       </a>
                     ) : null}
 
@@ -254,17 +263,20 @@ export function ProjectsSection() {
                         rel="noopener noreferrer"
                         className={
                           selectedProject.liveUrl
-                            ? 'inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 bg-[#171B26] px-5 py-2.5 text-sm font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-indigo-400/50 hover:text-indigo-200'
-                            : 'inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#6366F1] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#7578F7]'
+                            ? 'btn-glass-secondary group/btn inline-flex min-h-11 items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium whitespace-nowrap shrink-0'
+                            : 'btn-gold-primary group/btn inline-flex min-h-11 items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0'
                         }
                       >
                         <span>Open GitHub Repository</span>
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        <ArrowUpRight
+                          className="h-4 w-4 transition-transform duration-150 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
                       </a>
                     ) : null}
                   </div>
                 ) : (
-                  <p className="text-sm text-zinc-400">
+                  <p className="text-sm text-[#A1A1AA]">
                     {selectedProject.availabilityNote}
                   </p>
                 )}
@@ -272,7 +284,7 @@ export function ProjectsSection() {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/15 px-5 py-2.5 text-sm font-medium text-zinc-200 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-white/30 hover:text-white"
+                  className="btn-glass-secondary inline-flex min-h-11 items-center justify-center rounded-lg px-5 py-2.5 text-sm font-medium whitespace-nowrap shrink-0"
                 >
                   Close
                 </button>

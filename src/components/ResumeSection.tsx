@@ -52,7 +52,7 @@ export function ResumeSection() {
               description="A downloadable PDF resume placeholder is available below until the final official PDF resume is supplied."
             />
 
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-zinc-400">
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#A1A1AA]">
               The generated placeholder file includes only the verified details listed on this portfolio: education timeline, technical skills, projects, certifications, and contact information, with clickable verification and project links.
             </p>
 
@@ -60,18 +60,21 @@ export function ResumeSection() {
               <button
                 type="button"
                 onClick={handleDownload}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#6366F1] px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 shadow-[0_10px_28px_-10px_rgba(99,102,241,0.7)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#7578F7]"
+                className="btn-gold-primary group inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold whitespace-nowrap shrink-0"
               >
-                <Download className="h-4 w-4" aria-hidden="true" />
+                <Download
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
+                  aria-hidden="true"
+                />
                 <span>Download Placeholder PDF</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setPreviewOpen(true)}
-                className="glass-pill inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-all duration-150 hover:-translate-y-0.5 hover:border-indigo-400/45 hover:text-white"
+                className="btn-glass-secondary inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-medium whitespace-nowrap shrink-0"
               >
-                <Eye className="h-4 w-4 text-indigo-300" aria-hidden="true" />
+                <Eye className="h-4 w-4 text-[#D6B875]" aria-hidden="true" />
                 <span>Preview Document</span>
               </button>
             </div>
@@ -79,7 +82,7 @@ export function ResumeSection() {
             <p
               role="status"
               aria-live="polite"
-              className="mt-3 min-h-5 text-xs text-zinc-400"
+              className="mt-3 min-h-5 text-xs text-[#A1A1AA]"
             >
               {downloaded
                 ? 'Downloaded Adikeshav_M_Resume_Placeholder.pdf.'
@@ -89,50 +92,50 @@ export function ResumeSection() {
 
           {/* Right Compact Document Sheet Summary */}
           <div className="lg:col-span-5">
-            <div className="portfolio-card rounded-2xl p-6 sm:p-7">
-              <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-5">
+            <div className="glass-card rounded-2xl p-6 sm:p-7">
+              <div className="flex items-start justify-between gap-4 border-b border-[#D6B875]/15 pb-5">
                 <div>
-                  <p className="font-mono text-xs text-indigo-300">
+                  <p className="font-mono text-xs text-[#D6B875]">
                     Placeholder PDF
                   </p>
-                  <h3 className="mt-1.5 font-display text-xl font-semibold text-zinc-50">
+                  <h3 className="mt-1.5 font-display text-xl font-semibold text-[#F5F1E8]">
                     {PROFILE.name}
                   </h3>
-                  <p className="mt-0.5 text-xs text-zinc-400">
+                  <p className="mt-0.5 text-xs text-[#A1A1AA]">
                     {PROFILE.program}
                   </p>
                 </div>
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-indigo-400/20 bg-indigo-500/10 text-indigo-300">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D6B875]/25 bg-[#D6B875]/10 text-[#F2D89A]">
                   <FileText className="h-5 w-5" aria-hidden="true" />
                 </span>
               </div>
 
               <dl className="mt-5 space-y-3.5 text-sm">
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-zinc-500">University</dt>
-                  <dd className="text-right text-zinc-200">{PROFILE.university}</dd>
+                  <dt className="text-[#A1A1AA]">University</dt>
+                  <dd className="text-right text-[#F5F1E8]">{PROFILE.university}</dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-zinc-500">Expected Graduation</dt>
-                  <dd className="font-mono text-indigo-300 tabular-nums">
+                  <dt className="text-[#A1A1AA]">Expected Graduation</dt>
+                  <dd className="font-mono text-[#F2D89A] tabular-nums">
                     {PROFILE.expectedGraduation}
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-zinc-500">Skills Listed</dt>
-                  <dd className="font-mono text-zinc-200 tabular-nums">
+                  <dt className="text-[#A1A1AA]">Skills Listed</dt>
+                  <dd className="font-mono text-[#F5F1E8] tabular-nums">
                     {SKILLS.length} core technologies
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-zinc-500">Projects Listed</dt>
-                  <dd className="text-right text-zinc-200">
+                  <dt className="text-[#A1A1AA]">Projects Listed</dt>
+                  <dd className="text-right text-[#F5F1E8]">
                     {PROJECTS.map((project) => project.title).join(', ')}
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="text-zinc-500">Certifications Listed</dt>
-                  <dd className="font-mono text-zinc-200 tabular-nums">
+                  <dt className="text-[#A1A1AA]">Certifications Listed</dt>
+                  <dd className="font-mono text-[#F5F1E8] tabular-nums">
                     {CERTIFICATIONS.length} verified credentials
                   </dd>
                 </div>
@@ -153,17 +156,17 @@ export function ResumeSection() {
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="portfolio-card flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border-white/15"
+            className="glass-card flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border-[#D6B875]/25"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] px-6 py-4">
+            <div className="flex items-center justify-between gap-4 border-b border-[#D6B875]/15 px-6 py-4">
               <div>
                 <h3
                   id="resume-preview-title"
-                  className="font-display text-lg font-semibold text-zinc-100"
+                  className="font-display text-lg font-semibold text-[#F5F1E8]"
                 >
                   Resume Placeholder Preview
                 </h3>
-                <p className="text-xs text-zinc-400">
+                <p className="text-xs text-[#A1A1AA]">
                   Temporary structured PDF until the final resume PDF is supplied
                 </p>
               </div>
@@ -171,14 +174,14 @@ export function ResumeSection() {
                 type="button"
                 aria-label="Close resume preview"
                 onClick={() => setPreviewOpen(false)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-zinc-300 transition-colors duration-150 hover:border-white/30 hover:text-white"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#D6B875]/25 text-[#F5F1E8] transition-colors duration-150 hover:border-[#F2D89A] hover:text-[#F2D89A]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             {/* Paper-toned A4 preview sheet */}
-            <div className="overflow-y-auto bg-[#090B10] p-5 sm:p-8">
+            <div className="overflow-y-auto bg-[#08090B] p-5 sm:p-8">
               <div className="mx-auto max-w-2xl rounded-lg bg-zinc-50 p-7 text-zinc-900 shadow-lg sm:p-10">
                 <p className="font-mono text-[11px] text-zinc-500">
                   Placeholder Resume PDF · Pending Official Upload
@@ -247,7 +250,7 @@ export function ResumeSection() {
                               href={project.liveUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-indigo-700 underline decoration-indigo-400 underline-offset-2 hover:text-indigo-950"
+                              className="text-[#805528] underline decoration-[#A87542] underline-offset-2 hover:text-zinc-950"
                             >
                               {project.liveUrl}
                             </a>
@@ -259,7 +262,7 @@ export function ResumeSection() {
                               href={project.githubUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-indigo-700 underline decoration-indigo-400 underline-offset-2 hover:text-indigo-950"
+                              className="text-[#805528] underline decoration-[#A87542] underline-offset-2 hover:text-zinc-950"
                             >
                               {project.githubUrl}
                             </a>
@@ -293,7 +296,7 @@ export function ResumeSection() {
                                 href={cert.verificationUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-indigo-700 underline decoration-indigo-400 underline-offset-2 hover:text-indigo-950"
+                                className="text-[#805528] underline decoration-[#A87542] underline-offset-2 hover:text-zinc-950"
                               >
                                 {cert.verificationUrl}
                               </a>
@@ -310,18 +313,18 @@ export function ResumeSection() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-white/[0.08] px-6 py-4">
+            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#D6B875]/15 px-6 py-4">
               <button
                 type="button"
                 onClick={() => setPreviewOpen(false)}
-                className="inline-flex min-h-10 items-center justify-center rounded-lg border border-white/15 px-4 py-2 text-sm font-medium text-zinc-200 transition-colors duration-150 hover:border-white/30 hover:text-white"
+                className="btn-glass-secondary inline-flex min-h-10 items-center justify-center rounded-lg px-4 py-2 text-sm font-medium"
               >
                 Close
               </button>
               <button
                 type="button"
                 onClick={handleDownload}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#6366F1] px-5 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#7578F7]"
+                className="btn-gold-primary inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-5 py-2 text-sm font-semibold"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Download PDF</span>
