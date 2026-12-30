@@ -28,26 +28,26 @@ export function EducationSection() {
                 delay: index * 0.06,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="portfolio-card-interactive grid grid-cols-1 gap-4 rounded-2xl p-6 md:grid-cols-12 md:items-center md:gap-8 sm:px-7"
+              className="glass-card-interactive grid grid-cols-1 gap-4 rounded-2xl p-6 md:grid-cols-12 md:items-center md:gap-8 sm:px-7"
             >
               <div className="flex items-center gap-3 md:col-span-3">
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-indigo-400/20 bg-indigo-500/10 text-indigo-300">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D6B875]/25 bg-[#D6B875]/10 text-[#F2D89A]">
                   <GraduationCap className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <span className="inline-flex rounded-full border border-indigo-400/20 bg-indigo-500/10 px-3 py-1 font-mono text-xs font-medium text-indigo-200 tabular-nums">
+                <span className="glass-pill inline-flex rounded-full px-3 py-1 font-mono text-xs font-medium text-[#F2D89A] tabular-nums">
                   {item.period}
                 </span>
               </div>
 
               <div className="md:col-span-6">
-                <h3 className="font-display text-xl font-semibold tracking-tight text-zinc-100">
+                <h3 className="font-display text-xl font-semibold tracking-tight text-[#F5F1E8]">
                   {item.degree}
                 </h3>
-                <p className="mt-1.5 text-sm text-zinc-400">
+                <p className="mt-1.5 text-sm text-[#A1A1AA]">
                   <span>{item.institution}</span>
                   {item.location ? (
                     <>
-                      <span aria-hidden="true" className="mx-2 text-zinc-600">
+                      <span aria-hidden="true" className="mx-2 text-[#A87542]/70">
                         ·
                       </span>
                       <span>{item.location}</span>
@@ -57,7 +57,7 @@ export function EducationSection() {
               </div>
 
               <div className="md:col-span-3 md:text-right">
-                <p className="font-mono text-sm text-zinc-300 tabular-nums">
+                <p className="font-mono text-sm text-[#F5F1E8]/85 tabular-nums">
                   {item.detail}
                 </p>
               </div>

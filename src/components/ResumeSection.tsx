@@ -69,7 +69,7 @@ export function ResumeSection() {
               <button
                 type="button"
                 onClick={() => setPreviewOpen(true)}
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/15 bg-[#11141C] px-5 py-3 text-sm font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-all duration-150 hover:-translate-y-0.5 hover:border-indigo-400/45 hover:bg-[#171B26]"
+                className="glass-pill inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-all duration-150 hover:-translate-y-0.5 hover:border-indigo-400/45 hover:text-white"
               >
                 <Eye className="h-4 w-4 text-indigo-300" aria-hidden="true" />
                 <span>Preview Document</span>

@@ -20,36 +20,36 @@ export function AboutSection() {
           >
             <SectionHeader index="01." title="About Me" />
 
-            <p className="mt-6 text-lg font-medium leading-relaxed text-zinc-100">
+            <p className="mt-6 text-lg font-medium leading-relaxed text-[#F5F1E8]">
               {PROFILE.aboutLead}
             </p>
-            <p className="mt-4 text-base leading-relaxed text-zinc-400">
+            <p className="mt-4 text-base leading-relaxed text-[#A1A1AA]">
               {PROFILE.aboutBody}
             </p>
 
-            <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-6">
+            <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-[#D6B875]/15 pt-6">
               <div>
-                <dt className="text-xs text-zinc-500">University</dt>
-                <dd className="mt-1 text-sm font-medium text-zinc-200">{PROFILE.university}</dd>
+                <dt className="text-xs text-[#A1A1AA]">University</dt>
+                <dd className="mt-1 text-sm font-medium text-[#F5F1E8]">{PROFILE.university}</dd>
               </div>
               <div>
-                <dt className="text-xs text-zinc-500">Location</dt>
-                <dd className="mt-1 text-sm font-medium text-zinc-200">{PROFILE.location}</dd>
+                <dt className="text-xs text-[#A1A1AA]">Location</dt>
+                <dd className="mt-1 text-sm font-medium text-[#F5F1E8]">{PROFILE.location}</dd>
               </div>
               <div>
-                <dt className="text-xs text-zinc-500">Specialization</dt>
-                <dd className="mt-1 text-sm font-medium text-zinc-200">AI &amp; ML</dd>
+                <dt className="text-xs text-[#A1A1AA]">Specialization</dt>
+                <dd className="mt-1 text-sm font-medium text-[#F5F1E8]">AI &amp; ML</dd>
               </div>
               <div>
-                <dt className="text-xs text-zinc-500">Graduation</dt>
-                <dd className="mt-1 font-mono text-sm font-medium text-indigo-300 tabular-nums">
+                <dt className="text-xs text-[#A1A1AA]">Graduation</dt>
+                <dd className="mt-1 font-mono text-sm font-medium text-[#F2D89A] tabular-nums">
                   {PROFILE.expectedGraduation}
                 </dd>
               </div>
             </dl>
           </motion.div>
 
-          {/* Interests & Mindset Cards Grid */}
+          {/* Interests & Mindset Glass Cards Grid */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -63,22 +63,22 @@ export function AboutSection() {
                 return (
                   <div
                     key={interest.title}
-                    className="portfolio-card-interactive flex flex-col justify-between rounded-2xl p-6 hover:-translate-y-0.5"
+                    className="glass-card-interactive flex flex-col justify-between rounded-2xl p-6 hover:-translate-y-0.5"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-3">
-                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-indigo-400/20 bg-indigo-500/10 text-indigo-300">
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#D6B875]/25 bg-[#D6B875]/10 text-[#F2D89A]">
                           <Icon className="h-4 w-4" aria-hidden="true" />
                         </span>
-                        <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                        <span className="font-mono text-xs text-[#A1A1AA] tabular-nums">
                           0{idx + 1}
                         </span>
                       </div>
-                      <h3 className="mt-4 font-display text-lg font-semibold text-zinc-100">
+                      <h3 className="mt-4 font-display text-lg font-semibold text-[#F5F1E8]">
                         {interest.title}
                       </h3>
                     </div>
-                    <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">
                       {interest.detail}
                     </p>
                   </div>

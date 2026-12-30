@@ -162,7 +162,7 @@ export function ContactSection() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-white/15 bg-[#171B26] px-3 py-1.5 text-xs font-medium text-zinc-200 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-indigo-400/50 hover:text-white"
+                    className="glass-pill inline-flex min-h-9 items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium text-zinc-200 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-indigo-400/50 hover:text-white"
                   >
                     {copiedEmail ? (
                       <>
@@ -415,7 +415,7 @@ export function ContactSection() {
                         <button
                           type="button"
                           onClick={handleCopyDraftMessage}
-                          className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 bg-[#11141C] px-4 py-2 text-xs font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-indigo-400/45"
+                          className="glass-pill inline-flex min-h-10 items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-indigo-400/45"
                         >
                           {copiedMessage ? (
                             <>

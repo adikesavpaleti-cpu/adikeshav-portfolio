@@ -59,7 +59,7 @@ export function CertificationsSection() {
                     href={cert.verificationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-white/15 bg-[#171B26] px-4 py-2 text-xs font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-indigo-400/60 hover:text-indigo-200"
+                    className="glass-pill inline-flex min-h-10 items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-indigo-400/60 hover:text-indigo-200"
                   >
                     <span>Verify Certificate</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

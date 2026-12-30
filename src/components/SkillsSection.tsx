@@ -33,7 +33,7 @@ export function SkillsSection() {
           <div
             role="group"
             aria-label="Filter technical skills by category"
-            className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-white/[0.08] bg-[#11141C] p-1 self-start md:self-auto"
+            className="glass-pill inline-flex flex-wrap items-center gap-1 rounded-xl p-1 self-start md:self-auto"
           >
             {SKILL_CATEGORIES.map((category) => {
               const isActive = selectedCategory === category;
@@ -43,16 +43,16 @@ export function SkillsSection() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setSelectedCategory(category)}
-                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-150 ${
                     isActive
-                      ? 'bg-[#6366F1] text-white font-semibold shadow-sm'
-                      : 'text-zinc-400 hover:text-zinc-100'
+                      ? 'btn-gold-primary font-semibold'
+                      : 'text-[#A1A1AA] hover:text-[#F5F1E8]'
                   }`}
                 >
                   <span>{category}</span>
                   <span
                     className={`font-mono text-[11px] tabular-nums ${
-                      isActive ? 'text-indigo-100' : 'text-zinc-500'
+                      isActive ? 'text-[#08090B]/75' : 'text-[#A1A1AA]/65'
                     }`}
                   >
                     {getCategoryCount(category)}
@@ -71,17 +71,17 @@ export function SkillsSection() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="portfolio-card-interactive flex flex-col justify-between rounded-2xl p-6 hover:-translate-y-0.5"
+              className="glass-card-interactive flex flex-col justify-between rounded-2xl p-6 hover:-translate-y-0.5"
             >
               <div>
-                <span className="inline-flex rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 text-[11px] font-medium text-indigo-300">
+                <span className="glass-pill inline-flex rounded-md px-2.5 py-0.5 text-[11px] font-medium text-[#D6B875]">
                   {skill.category}
                 </span>
-                <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-zinc-100">
+                <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-[#F5F1E8]">
                   {skill.name}
                 </h3>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+              <p className="mt-4 text-sm leading-relaxed text-[#A1A1AA]">
                 {skill.context}
               </p>
             </motion.li>

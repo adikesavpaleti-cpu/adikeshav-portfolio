@@ -108,8 +108,8 @@ export function ProjectsSection() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0D12]/85 via-black/20 to-transparent"
                 />
-                <div className="absolute right-5 bottom-4 left-5 flex items-center justify-between text-xs text-zinc-300">
-                  <span className="rounded bg-[#0B0D12]/70 px-2 py-0.5 font-mono text-indigo-300 tabular-nums backdrop-blur-sm">
+                <div className="absolute right-5 bottom-4 left-5 flex items-center justify-between text-xs text-zinc-200">
+                  <span className="glass-pill rounded-md px-2 py-0.5 font-mono text-indigo-200 tabular-nums">
                     {project.index}
                   </span>
                   <span className="transition-colors duration-150 group-hover:text-indigo-300">
@@ -162,7 +162,7 @@ export function ProjectsSection() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-white/15 bg-[#171B26] px-3.5 py-2 text-xs font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-indigo-400/50 hover:text-indigo-200"
+                          className="glass-pill inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-indigo-400/50 hover:text-indigo-200"
                         >
                           <span>GitHub</span>
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
