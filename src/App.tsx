@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
+import { CertificationsSection } from './components/CertificationsSection';
 import { ContactSection } from './components/ContactSection';
 import { EducationSection } from './components/EducationSection';
 import { Footer } from './components/Footer';
@@ -15,6 +16,7 @@ const OBSERVED_SECTION_IDS = [
   'education',
   'skills',
   'projects',
+  'certifications',
   'resume',
   'contact',
 ];
@@ -52,10 +54,10 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#070709] text-zinc-100">
+    <div className="min-h-screen bg-[#0B0D12] text-zinc-100">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#F2B705] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#070709]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[#6366F1] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Skip to main content
       </a>
@@ -68,6 +70,7 @@ export default function App() {
         <EducationSection />
         <SkillsSection />
         <ProjectsSection />
+        <CertificationsSection />
         <ResumeSection />
         <ContactSection />
       </main>

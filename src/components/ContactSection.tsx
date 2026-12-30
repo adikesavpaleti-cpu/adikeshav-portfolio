@@ -144,29 +144,29 @@ export function ContactSection() {
           {/* Left Column: Direct Verified Contact Channels */}
           <div className="lg:col-span-5">
             <SectionHeader
-              index="06."
+              index="07."
               title="Contact"
               description="Reach out directly via email or connect on GitHub and LinkedIn."
             />
 
-            <ul className="mt-10 divide-y divide-white/[0.08] border-y border-white/[0.08]">
-              <li className="py-5">
+            <ul className="mt-10 space-y-3">
+              <li className="portfolio-card-interactive rounded-2xl p-5">
                 <p className="text-xs text-zinc-500">Email</p>
                 <div className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
                   <a
                     href={`mailto:${CONTACT.email}`}
-                    className="font-mono text-sm text-zinc-100 underline decoration-white/20 underline-offset-4 transition-colors duration-150 hover:text-[#F2B705] hover:decoration-[#F2B705]"
+                    className="font-mono text-sm text-zinc-100 underline decoration-white/20 underline-offset-4 transition-colors duration-150 hover:text-indigo-300 hover:decoration-indigo-400"
                   >
                     {CONTACT.email}
                   </a>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-white/15 bg-[#101014] px-3 py-1.5 text-xs font-medium text-zinc-200 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-white/30 hover:text-white"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-white/15 bg-[#171B26] px-3 py-1.5 text-xs font-medium text-zinc-200 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-indigo-400/50 hover:text-white"
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#F2B705]" aria-hidden="true" />
+                        <Check className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
                         <span>Copied</span>
                       </>
                     ) : (
@@ -179,26 +179,26 @@ export function ContactSection() {
                 </div>
               </li>
 
-              <li className="py-5">
+              <li className="portfolio-card-interactive rounded-2xl p-5">
                 <p className="text-xs text-zinc-500">GitHub</p>
                 <a
                   href={CONTACT.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-sm text-zinc-100 transition-colors duration-150 hover:text-[#F2B705]"
+                  className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-sm text-zinc-100 transition-colors duration-150 hover:text-indigo-300"
                 >
                   <span>{CONTACT.githubHandle}</span>
                   <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
               </li>
 
-              <li className="py-5">
+              <li className="portfolio-card-interactive rounded-2xl p-5">
                 <p className="text-xs text-zinc-500">LinkedIn</p>
                 <a
                   href={CONTACT.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-sm text-zinc-100 break-all transition-colors duration-150 hover:text-[#F2B705]"
+                  className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-sm text-zinc-100 break-all transition-colors duration-150 hover:text-indigo-300"
                 >
                   <span>{CONTACT.linkedinLabel}</span>
                   <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -209,13 +209,13 @@ export function ContactSection() {
 
           {/* Right Column: Validated Contact Form (Honest Backend Behavior) */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-white/[0.08] bg-[#101014] p-6 sm:p-8">
+            <div className="portfolio-card rounded-2xl p-6 sm:p-8">
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/[0.08] pb-5">
                 <h3 className="font-display text-xl font-semibold text-zinc-100">
                   Compose a Message
                 </h3>
                 <p className="text-xs text-zinc-400">
-                  Client-side validation · No backend mail server configured
+                  Client-side validation · Prepares an email draft
                 </p>
               </div>
 
@@ -238,10 +238,10 @@ export function ContactSection() {
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'contact-name-error' : undefined}
                       placeholder="Enter your name"
-                      className={`mt-2 block w-full rounded-lg border bg-[#070709] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors duration-150 focus:outline-none ${
+                      className={`mt-2 block w-full rounded-lg border bg-[#0B0D12] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors duration-150 focus:outline-none ${
                         errors.name
                           ? 'border-rose-500/80 focus:border-rose-400'
-                          : 'border-white/15 focus:border-[#F2B705]'
+                          : 'border-white/15 focus:border-indigo-400'
                       }`}
                     />
                     {errors.name ? (
@@ -273,10 +273,10 @@ export function ContactSection() {
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'contact-email-error' : undefined}
                       placeholder="you@example.com"
-                      className={`mt-2 block w-full rounded-lg border bg-[#070709] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors duration-150 focus:outline-none ${
+                      className={`mt-2 block w-full rounded-lg border bg-[#0B0D12] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors duration-150 focus:outline-none ${
                         errors.email
                           ? 'border-rose-500/80 focus:border-rose-400'
-                          : 'border-white/15 focus:border-[#F2B705]'
+                          : 'border-white/15 focus:border-indigo-400'
                       }`}
                     />
                     {errors.email ? (
@@ -307,11 +307,11 @@ export function ContactSection() {
                     onChange={(event) => handleFieldChange('subject', event.target.value)}
                     aria-invalid={Boolean(errors.subject)}
                     aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
-                    placeholder="Project inquiry or collaboration"
-                    className={`mt-2 block w-full rounded-lg border bg-[#070709] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors duration-150 focus:outline-none ${
+                    placeholder="Internship inquiry or project collaboration"
+                    className={`mt-2 block w-full rounded-lg border bg-[#0B0D12] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors duration-150 focus:outline-none ${
                       errors.subject
                         ? 'border-rose-500/80 focus:border-rose-400'
-                        : 'border-white/15 focus:border-[#F2B705]'
+                        : 'border-white/15 focus:border-indigo-400'
                     }`}
                   />
                   {errors.subject ? (
@@ -342,10 +342,10 @@ export function ContactSection() {
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? 'contact-message-error' : undefined}
                     placeholder="Write your message..."
-                    className={`mt-2 block w-full resize-y rounded-lg border bg-[#070709] px-3.5 py-2.5 text-sm leading-relaxed text-zinc-100 placeholder:text-zinc-600 transition-colors duration-150 focus:outline-none ${
+                    className={`mt-2 block w-full resize-y rounded-lg border bg-[#0B0D12] px-3.5 py-2.5 text-sm leading-relaxed text-zinc-100 placeholder:text-zinc-600 transition-colors duration-150 focus:outline-none ${
                       errors.message
                         ? 'border-rose-500/80 focus:border-rose-400'
-                        : 'border-white/15 focus:border-[#F2B705]'
+                        : 'border-white/15 focus:border-indigo-400'
                     }`}
                   />
                   {errors.message ? (
@@ -363,7 +363,7 @@ export function ContactSection() {
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                   <button
                     type="submit"
-                    className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#F2B705] px-6 py-2.5 text-sm font-semibold text-[#070709] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#FFD043]"
+                    className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#6366F1] px-6 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 shadow-[0_10px_28px_-10px_rgba(99,102,241,0.7)] transition-all duration-150 hover:bg-[#7578F7]"
                   >
                     Validate &amp; Prepare Email
                   </button>
@@ -387,26 +387,26 @@ export function ContactSection() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="mt-6 rounded-xl border border-[#F2B705]/35 bg-[#070709] p-5"
+                  className="mt-6 rounded-xl border border-indigo-400/35 bg-[#0B0D12] p-5"
                 >
                   <div className="flex items-start gap-3">
                     <Info
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[#F2B705]"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-indigo-400"
                       aria-hidden="true"
                     />
                     <div className="min-w-0 flex-1">
                       <p className="font-display text-base font-semibold text-zinc-100">
-                        Form validated — message not sent automatically
+                        Form validated — ready to send via your email client
                       </p>
                       <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">
-                        This static portfolio does not have a backend email service configured yet. To deliver your message directly to{' '}
-                        <span className="font-mono text-zinc-200">{CONTACT.email}</span>, open it in your email app or copy the formatted text below.
+                        This static portfolio does not send emails automatically. Open your email app addressed to{' '}
+                        <span className="font-mono text-zinc-200">{CONTACT.email}</span> or copy the formatted message below.
                       </p>
 
                       <div className="mt-4 flex flex-wrap items-center gap-3">
                         <a
                           href={buildMailtoHref(validatedDraft)}
-                          className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#F2B705] px-4 py-2 text-xs font-semibold text-[#070709] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#FFD043]"
+                          className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#6366F1] px-4 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#7578F7]"
                         >
                           <Mail className="h-4 w-4" aria-hidden="true" />
                           <span>Open in Email App</span>
@@ -415,11 +415,11 @@ export function ContactSection() {
                         <button
                           type="button"
                           onClick={handleCopyDraftMessage}
-                          className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 bg-[#101014] px-4 py-2 text-xs font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-white/30"
+                          className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/15 bg-[#11141C] px-4 py-2 text-xs font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-indigo-400/45"
                         >
                           {copiedMessage ? (
                             <>
-                              <Check className="h-3.5 w-3.5 text-[#F2B705]" aria-hidden="true" />
+                              <Check className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
                               <span>Message Copied</span>
                             </>
                           ) : (

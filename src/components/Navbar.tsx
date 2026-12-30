@@ -29,19 +29,24 @@ export function Navbar({ activeSection }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#070709]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5 sm:px-8">
-        {/* Zone 1: Single-line brand wordmark */}
+    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0B0D12]/85 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+        {/* Brand monogram + wordmark */}
         <a
           href="#home"
           onClick={handleNavClick}
-          className="font-display text-lg font-semibold tracking-tight text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#F2B705]"
+          className="group inline-flex items-center gap-2.5 whitespace-nowrap shrink-0"
         >
-          {PROFILE.name}
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-indigo-400/30 bg-indigo-500/15 font-mono text-xs font-semibold text-indigo-200 transition-colors duration-150 group-hover:border-indigo-400/60 group-hover:bg-indigo-500/25">
+            {PROFILE.initials}
+          </span>
+          <span className="font-display text-base font-semibold tracking-tight text-zinc-100 transition-colors duration-150 group-hover:text-white sm:text-lg">
+            {PROFILE.name}
+          </span>
         </a>
 
-        {/* Zone 2: Clean single-line navigation links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+        {/* Single-line navigation links */}
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-7">
           {NAV_LINKS.map((link) => {
             const sectionId = link.href.slice(1);
             const isActive = activeSection === sectionId;
@@ -50,15 +55,15 @@ export function Navbar({ activeSection }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? 'location' : undefined}
-                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
-                  isActive ? 'text-zinc-100' : 'text-zinc-400 hover:text-zinc-100'
+                className={`relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                  isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'
                 }`}
               >
                 {link.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 -bottom-0.5 h-px transition-opacity duration-150 ${
-                    isActive ? 'bg-[#F2B705] opacity-100' : 'bg-zinc-500 opacity-0'
+                  className={`absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full transition-opacity duration-150 ${
+                    isActive ? 'bg-indigo-400 opacity-100' : 'bg-zinc-500 opacity-0'
                   }`}
                 />
               </a>
@@ -66,11 +71,11 @@ export function Navbar({ activeSection }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: Single primary action (desktop) + mobile menu toggle */}
+        {/* Primary CTA + mobile menu toggle */}
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="#contact"
-            className="hidden md:inline-flex items-center justify-center rounded-lg bg-[#F2B705] px-4 py-2 text-sm font-semibold text-[#070709] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#FFD043]"
+            className="hidden md:inline-flex items-center justify-center rounded-lg bg-[#6366F1] px-4 py-2 text-sm font-semibold text-white whitespace-nowrap shrink-0 shadow-[0_6px_20px_-6px_rgba(99,102,241,0.6)] transition-all duration-150 hover:bg-[#7578F7]"
           >
             Contact
           </a>
@@ -81,9 +86,13 @@ export function Navbar({ activeSection }: NavbarProps) {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation-drawer"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-[#101014] text-zinc-200 transition-colors duration-150 hover:border-white/20 hover:text-white md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-[#11141C] text-zinc-200 transition-colors duration-150 hover:border-indigo-400/40 hover:text-white md:hidden"
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -93,7 +102,7 @@ export function Navbar({ activeSection }: NavbarProps) {
         <nav
           id="mobile-navigation-drawer"
           aria-label="Mobile navigation"
-          className="border-t border-white/[0.08] bg-[#0B0B0F] px-5 py-4 md:hidden"
+          className="border-t border-white/[0.08] bg-[#0E1118] px-5 py-4 md:hidden"
         >
           <ul className="flex flex-col divide-y divide-white/[0.06]">
             {NAV_LINKS.map((link) => {
@@ -106,12 +115,12 @@ export function Navbar({ activeSection }: NavbarProps) {
                     onClick={handleNavClick}
                     aria-current={isActive ? 'location' : undefined}
                     className={`flex min-h-11 items-center justify-between py-2.5 text-base font-medium transition-colors duration-150 ${
-                      isActive ? 'text-[#F2B705]' : 'text-zinc-300 hover:text-white'
+                      isActive ? 'text-indigo-300' : 'text-zinc-300 hover:text-white'
                     }`}
                   >
                     <span>{link.label}</span>
                     {isActive ? (
-                      <span className="font-mono text-xs text-zinc-500">Current</span>
+                      <span className="font-mono text-xs text-indigo-400">Current</span>
                     ) : null}
                   </a>
                 </li>
@@ -121,7 +130,7 @@ export function Navbar({ activeSection }: NavbarProps) {
               <a
                 href="#contact"
                 onClick={handleNavClick}
-                className="flex min-h-11 w-full items-center justify-center rounded-lg bg-[#F2B705] px-4 py-2.5 text-sm font-semibold text-[#070709] transition-colors duration-150 hover:bg-[#FFD043]"
+                className="flex min-h-11 w-full items-center justify-center rounded-lg bg-[#6366F1] px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#7578F7]"
               >
                 Contact
               </a>

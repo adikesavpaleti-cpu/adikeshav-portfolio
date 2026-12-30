@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Film, Layers, X } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Film, Layers, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PROJECTS, type ProjectItem } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
@@ -7,21 +7,23 @@ import { SectionHeader } from './SectionHeader';
 function ProjectVisual({
   project,
   className = '',
+  lazy = true,
 }: {
   project: ProjectItem;
   className?: string;
+  lazy?: boolean;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
 
   if (imageFailed) {
     return (
       <div
-        className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#16161C] via-[#101014] to-[#09090C] p-8 text-center ${className}`}
+        className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#171B26] via-[#11141C] to-[#0B0D12] p-8 text-center ${className}`}
       >
         {project.id === 'rescreen' ? (
-          <Film className="h-9 w-9 text-[#F2B705]" aria-hidden="true" />
+          <Film className="h-9 w-9 text-indigo-400" aria-hidden="true" />
         ) : (
-          <Layers className="h-9 w-9 text-[#F2B705]" aria-hidden="true" />
+          <Layers className="h-9 w-9 text-indigo-400" aria-hidden="true" />
         )}
         <p className="mt-3 font-display text-lg font-semibold text-zinc-100">
           {project.title}
@@ -36,6 +38,8 @@ function ProjectVisual({
       src={project.image}
       alt={project.imageAlt}
       referrerPolicy="no-referrer"
+      loading={lazy ? 'lazy' : undefined}
+      decoding="async"
       onError={() => setImageFailed(true)}
       className={`h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] ${className}`}
     />
@@ -78,7 +82,7 @@ export function ProjectsSection() {
           description="Selected projects built and explored during undergraduate studies."
         />
 
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((project, idx) => (
             <motion.article
               key={project.id}
@@ -90,42 +94,38 @@ export function ProjectsSection() {
                 delay: idx * 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101014]"
+              className="portfolio-card-interactive group flex flex-col overflow-hidden rounded-2xl hover:-translate-y-0.5"
             >
               {/* Media-first 4:3 visual */}
               <button
                 type="button"
                 onClick={() => setSelectedProject(project)}
                 aria-label={`Open details for ${project.title}`}
-                className="relative aspect-[4/3] w-full overflow-hidden bg-[#0B0B0E] text-left focus-visible:outline-offset-[-3px]"
+                className="relative aspect-[4/3] w-full overflow-hidden bg-[#090B10] text-left focus-visible:outline-offset-[-3px]"
               >
                 <ProjectVisual project={project} />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0D12]/85 via-black/20 to-transparent"
                 />
                 <div className="absolute right-5 bottom-4 left-5 flex items-center justify-between text-xs text-zinc-300">
-                  <span className="font-mono tabular-nums">{project.index}</span>
-                  <span className="transition-colors duration-150 group-hover:text-[#F2B705]">
+                  <span className="rounded bg-[#0B0D12]/70 px-2 py-0.5 font-mono text-indigo-300 tabular-nums backdrop-blur-sm">
+                    {project.index}
+                  </span>
+                  <span className="transition-colors duration-150 group-hover:text-indigo-300">
                     Inspect project
                   </span>
                 </div>
               </button>
 
               {/* Editorial content */}
-              <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+              <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
-                  <p className="text-xs text-zinc-400">
-                    <span className="font-mono text-zinc-500 tabular-nums">
-                      {project.index}
-                    </span>
-                    <span aria-hidden="true" className="mx-2 text-zinc-600">
-                      ·
-                    </span>
-                    <span>{project.subtitle}</span>
+                  <p className="text-xs font-medium text-indigo-300/90">
+                    {project.subtitle}
                   </p>
 
-                  <h3 className="mt-2.5 font-display text-2xl font-semibold tracking-tight text-zinc-100">
+                  <h3 className="mt-2 font-display text-xl font-semibold tracking-tight text-zinc-50 sm:text-2xl">
                     {project.title}
                   </h3>
 
@@ -134,26 +134,26 @@ export function ProjectsSection() {
                   </p>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="inline-flex min-h-10 items-center text-sm font-medium text-zinc-200 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#F2B705]"
+                    className="inline-flex min-h-10 items-center text-sm font-medium text-zinc-300 whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-indigo-300"
                   >
                     View Details
                   </button>
 
                   {project.liveUrl || project.githubUrl ? (
-                    <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
                       {project.liveUrl ? (
                         <a
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-white/15 bg-[#16161C] px-4 py-2 text-sm font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#F2B705] hover:text-[#F2B705]"
+                          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#6366F1] px-3.5 py-2 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#7578F7]"
                         >
                           <span>Live Demo</span>
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                         </a>
                       ) : null}
 
@@ -162,10 +162,10 @@ export function ProjectsSection() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-white/15 bg-[#16161C] px-4 py-2 text-sm font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#F2B705] hover:text-[#F2B705]"
+                          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-white/15 bg-[#171B26] px-3.5 py-2 text-xs font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-indigo-400/50 hover:text-indigo-200"
                         >
-                          <span>View on GitHub</span>
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          <span>GitHub</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </a>
                       ) : null}
                     </div>
@@ -192,13 +192,13 @@ export function ProjectsSection() {
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#101014]"
+            className="portfolio-card relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border-white/15"
           >
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#09090C]">
-              <ProjectVisual project={selectedProject} />
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#090B10]">
+              <ProjectVisual project={selectedProject} lazy={false} />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101014] via-black/25 to-black/30"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#11141C] via-black/25 to-black/30"
               />
               <button
                 type="button"
@@ -212,7 +212,7 @@ export function ProjectsSection() {
 
             <div className="p-6 sm:p-8">
               <p className="text-xs text-zinc-400">
-                <span className="font-mono text-[#F2B705] tabular-nums">
+                <span className="font-mono text-indigo-300 tabular-nums">
                   {selectedProject.index}
                 </span>
                 <span aria-hidden="true" className="mx-2 text-zinc-600">
@@ -240,10 +240,10 @@ export function ProjectsSection() {
                         href={selectedProject.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#F2B705] px-5 py-2.5 text-sm font-semibold text-[#070709] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#FFD043]"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#6366F1] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#7578F7]"
                       >
                         <span>Open Live Demo</span>
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
                       </a>
                     ) : null}
 
@@ -254,8 +254,8 @@ export function ProjectsSection() {
                         rel="noopener noreferrer"
                         className={
                           selectedProject.liveUrl
-                            ? 'inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 bg-[#16161C] px-5 py-2.5 text-sm font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-[#F2B705] hover:text-[#F2B705]'
-                            : 'inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#F2B705] px-5 py-2.5 text-sm font-semibold text-[#070709] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#FFD043]'
+                            ? 'inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 bg-[#171B26] px-5 py-2.5 text-sm font-medium text-zinc-100 whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-indigo-400/50 hover:text-indigo-200'
+                            : 'inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#6366F1] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#7578F7]'
                         }
                       >
                         <span>Open GitHub Repository</span>

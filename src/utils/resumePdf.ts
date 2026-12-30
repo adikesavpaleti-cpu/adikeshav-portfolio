@@ -1,4 +1,4 @@
-import { CONTACT, EDUCATION, PROFILE, PROJECTS, SKILLS } from '../data/portfolioData';
+import { CERTIFICATIONS, CONTACT, EDUCATION, PROFILE, PROJECTS, SKILLS } from '../data/portfolioData';
 
 /**
  * Escapes characters that have special meaning inside PDF literal strings.
@@ -11,6 +11,32 @@ function escapePdfText(value: string): string {
     .replace(/[^\x20-\x7E]/g, '-');
 }
 
+/**
+ * Word-wraps a string to stay safely within maxChars per line for PDF layout.
+ */
+function wrapText(text: string, maxChars: number): string[] {
+  if (text.length <= maxChars) {
+    return [text];
+  }
+  const words = text.split(/\s+/);
+  const lines: string[] = [];
+  let current = '';
+
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word;
+    if (candidate.length > maxChars && current) {
+      lines.push(current);
+      current = word;
+    } else {
+      current = candidate;
+    }
+  }
+  if (current) {
+    lines.push(current);
+  }
+  return lines;
+}
+
 interface TextCommand {
   text: string;
   x: number;
@@ -20,6 +46,14 @@ interface TextCommand {
   gray?: number;
 }
 
+interface LinkAnnotation {
+  url: string;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
 /**
  * Generates a valid, standalone PDF 1.4 document (A4 page, 595 x 842 pt)
  * containing Adikeshav M's verified profile information as a placeholder resume
@@ -27,11 +61,26 @@ interface TextCommand {
  */
 export function buildPlaceholderResumePdfBlob(): Blob {
   const cmds: string[] = [];
+  const linkAnnots: LinkAnnotation[] = [];
 
   const drawText = ({ text, x, y, size, bold = false, gray = 0.08 }: TextCommand) => {
     const font = bold ? '/F2' : '/F1';
     cmds.push(`${gray.toFixed(2)} g`);
     cmds.push(`BT ${font} ${size} Tf ${x} ${y} Td (${escapePdfText(text)}) Tj ET`);
+  };
+
+  const drawLinkLine = (label: string, url: string, x: number, y: number, size: number) => {
+    const fullText = `${label}${url}`;
+    cmds.push('0.08 0.28 0.62 rg');
+    cmds.push(`BT /F1 ${size} Tf ${x} ${y} Td (${escapePdfText(fullText)}) Tj ET`);
+    const approxWidth = Math.min(fullText.length * size * 0.52, 545 - x);
+    linkAnnots.push({
+      url,
+      x1: x,
+      y1: y - 2,
+      x2: x + approxWidth,
+      y2: y + size,
+    });
   };
 
   const drawRule = (y: number, gray = 0.82) => {
@@ -78,11 +127,11 @@ export function buildPlaceholderResumePdfBlob(): Blob {
 
   y -= 16;
   drawRule(y);
-  y -= 24;
+  y -= 20;
 
   // Profile Summary
   drawText({ text: 'PROFILE', x: 50, y, size: 11, bold: true, gray: 0.08 });
-  y -= 16;
+  y -= 15;
   drawText({
     text: 'Self-motivated B.Tech Computer Science and Engineering (AI & ML) student and quick learner',
     x: 50,
@@ -90,7 +139,7 @@ export function buildPlaceholderResumePdfBlob(): Blob {
     size: 10,
     gray: 0.2,
   });
-  y -= 14;
+  y -= 13;
   drawText({
     text: 'at REVA University, Bengaluru (expected graduation 2029). Interested in programming,',
     x: 50,
@@ -98,7 +147,7 @@ export function buildPlaceholderResumePdfBlob(): Blob {
     size: 10,
     gray: 0.2,
   });
-  y -= 14;
+  y -= 13;
   drawText({
     text: 'learning new technologies, sports, and gaming.',
     x: 50,
@@ -107,40 +156,40 @@ export function buildPlaceholderResumePdfBlob(): Blob {
     gray: 0.2,
   });
 
-  y -= 20;
+  y -= 16;
   drawRule(y);
-  y -= 24;
+  y -= 20;
 
   // Education
   drawText({ text: 'EDUCATION', x: 50, y, size: 11, bold: true, gray: 0.08 });
-  y -= 18;
+  y -= 16;
   for (const item of EDUCATION) {
     drawText({ text: item.degree, x: 50, y, size: 10.5, bold: true, gray: 0.1 });
     drawText({ text: item.period, x: 455, y, size: 9.5, gray: 0.35 });
-    y -= 14;
+    y -= 13;
     const instLine = item.location
       ? `${item.institution}, ${item.location} - ${item.detail}`
       : `${item.institution} - ${item.detail}`;
     drawText({ text: instLine, x: 50, y, size: 9.5, gray: 0.28 });
-    y -= 20;
+    y -= 18;
   }
 
   drawRule(y + 4);
-  y -= 20;
+  y -= 18;
 
   // Technical Skills
   drawText({ text: 'TECHNICAL SKILLS', x: 50, y, size: 11, bold: true, gray: 0.08 });
-  y -= 16;
+  y -= 15;
   const skillList = SKILLS.map((s) => s.name).join(', ');
   drawText({ text: skillList, x: 50, y, size: 10, gray: 0.2 });
 
-  y -= 22;
+  y -= 18;
   drawRule(y);
-  y -= 24;
+  y -= 20;
 
   // Projects
   drawText({ text: 'PROJECTS', x: 50, y, size: 11, bold: true, gray: 0.08 });
-  y -= 18;
+  y -= 16;
   for (const project of PROJECTS) {
     drawText({
       text: `${project.title} - ${project.subtitle}`,
@@ -150,18 +199,55 @@ export function buildPlaceholderResumePdfBlob(): Blob {
       bold: true,
       gray: 0.1,
     });
-    y -= 14;
-    drawText({ text: project.summary, x: 50, y, size: 9.5, gray: 0.25 });
-    y -= 14;
+    y -= 13;
+    for (const line of wrapText(project.summary, 96)) {
+      drawText({ text: line, x: 50, y, size: 9.5, gray: 0.25 });
+      y -= 12;
+    }
     if (project.liveUrl) {
-      drawText({ text: `Live Demo: ${project.liveUrl}`, x: 50, y, size: 9, gray: 0.35 });
-      y -= 14;
+      drawLinkLine('Live Demo: ', project.liveUrl, 50, y, 9);
+      y -= 13;
     }
     if (project.githubUrl) {
-      drawText({ text: `GitHub: ${project.githubUrl}`, x: 50, y, size: 9, gray: 0.35 });
-      y -= 14;
+      drawLinkLine('GitHub: ', project.githubUrl, 50, y, 9);
+      y -= 13;
     }
     y -= 4;
+  }
+
+  y -= 4;
+  drawRule(y);
+  y -= 18;
+
+  // Certifications
+  drawText({ text: 'CERTIFICATIONS', x: 50, y, size: 11, bold: true, gray: 0.08 });
+  y -= 15;
+  for (const cert of CERTIFICATIONS) {
+    drawText({
+      text: `${cert.title} - ${cert.issuer}`,
+      x: 50,
+      y,
+      size: 10,
+      bold: true,
+      gray: 0.1,
+    });
+    drawText({ text: cert.date, x: 455, y, size: 9, gray: 0.35 });
+    y -= 12;
+    if (cert.credentialId) {
+      drawText({
+        text: `Credential ID: ${cert.credentialId}`,
+        x: 50,
+        y,
+        size: 9,
+        gray: 0.25,
+      });
+      y -= 12;
+    }
+    if (cert.verificationUrl) {
+      drawLinkLine('Certificate: ', cert.verificationUrl, 50, y, 9);
+      y -= 13;
+    }
+    y -= 3;
   }
 
   // Footer note
@@ -178,13 +264,20 @@ export function buildPlaceholderResumePdfBlob(): Blob {
   const encoder = new TextEncoder();
   const streamBytes = encoder.encode(streamContent);
 
+  const annotsRefList = linkAnnots.map((_, idx) => `${7 + idx} 0 R`).join(' ');
+  const pageAnnotsEntry = linkAnnots.length > 0 ? ` /Annots [${annotsRefList}]` : '';
+
   const objects: string[] = [
     '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
     '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
-    '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>\nendobj\n',
+    `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >>${pageAnnotsEntry} >>\nendobj\n`,
     `4 0 obj\n<< /Length ${streamBytes.length} >>\nstream\n${streamContent}\nendstream\nendobj\n`,
     '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
     '6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n',
+    ...linkAnnots.map(
+      (annot, idx) =>
+        `${7 + idx} 0 obj\n<< /Type /Annot /Subtype /Link /Rect [${annot.x1.toFixed(1)} ${annot.y1.toFixed(1)} ${annot.x2.toFixed(1)} ${annot.y2.toFixed(1)}] /Border [0 0 0] /A << /S /URI /URI (${escapePdfText(annot.url)}) >> >>\nendobj\n`
+    ),
   ];
 
   let pdf = '%PDF-1.4\n';

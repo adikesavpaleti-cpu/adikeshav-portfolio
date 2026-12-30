@@ -29,6 +29,15 @@ export interface ProjectItem {
   availabilityNote?: string;
 }
 
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  credentialId?: string;
+  verificationUrl?: string;
+}
+
 export const PROFILE = {
   name: 'Adikeshav M',
   initials: 'AM',
@@ -182,6 +191,30 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: 'claude-code-in-action',
+    title: 'Claude Code in Action',
+    issuer: 'Claude Academy',
+    date: 'December 29, 2026',
+    verificationUrl: 'https://academy.claude.com/verify/0eb5d00479fb51aca844b36d00cf0717',
+  },
+  {
+    id: 'nvidia-ai-for-all',
+    title: 'AI for All: From Basics to GenAI Practice',
+    issuer: 'NVIDIA',
+    date: 'December 29, 2026',
+  },
+  {
+    id: 'ibm-ai-fundamentals',
+    title: 'AI Fundamentals: Foundations for Understanding AI',
+    issuer: 'IBM SkillsBuild',
+    date: 'December 28, 2026',
+    credentialId: 'PLAN-56705048DB3F',
+    verificationUrl: 'https://skills.yourlearning.ibm.com/certificate/PLAN-56705048DB3F',
+  },
+];
+
 export const CONTACT = {
   email: 'adikesavpateli@gmail.com',
   githubUrl: 'https://github.com/adikesavpaleti-cpu',
@@ -195,5 +228,6 @@ export const NAV_LINKS = [
   { label: 'Education', href: '#education' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Certifications', href: '#certifications' },
   { label: 'Resume', href: '#resume' },
 ] as const;

@@ -1,3 +1,4 @@
+import { GraduationCap } from 'lucide-react';
 import { motion } from 'motion/react';
 import { EDUCATION } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
@@ -15,7 +16,7 @@ export function EducationSection() {
           description="Academic timeline across undergraduate engineering studies and pre-university schooling."
         />
 
-        <ol className="mt-12 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        <ol className="mt-12 space-y-4">
           {EDUCATION.map((item, index) => (
             <motion.li
               key={item.id}
@@ -27,10 +28,13 @@ export function EducationSection() {
                 delay: index * 0.06,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="grid grid-cols-1 gap-4 py-7 md:grid-cols-12 md:items-baseline md:gap-8"
+              className="portfolio-card-interactive grid grid-cols-1 gap-4 rounded-2xl p-6 md:grid-cols-12 md:items-center md:gap-8 sm:px-7"
             >
-              <div className="md:col-span-3">
-                <span className="font-mono text-sm font-medium text-[#F2B705] tabular-nums">
+              <div className="flex items-center gap-3 md:col-span-3">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-indigo-400/20 bg-indigo-500/10 text-indigo-300">
+                  <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="inline-flex rounded-full border border-indigo-400/20 bg-indigo-500/10 px-3 py-1 font-mono text-xs font-medium text-indigo-200 tabular-nums">
                   {item.period}
                 </span>
               </div>

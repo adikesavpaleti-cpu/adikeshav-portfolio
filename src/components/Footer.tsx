@@ -39,7 +39,7 @@ export function Footer() {
           </a>
           <a
             href="#home"
-            className="inline-flex items-center gap-1 text-zinc-300 transition-colors duration-150 hover:text-[#F2B705]"
+            className="inline-flex items-center gap-1 text-zinc-300 transition-colors duration-150 hover:text-indigo-300"
           >
             <span>Top</span>
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />

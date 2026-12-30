@@ -1,12 +1,15 @@
+import { Code2, Cpu, Gamepad2, Trophy } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PROFILE } from '../data/portfolioData';
 import { SectionHeader } from './SectionHeader';
+
+const INTEREST_ICONS = [Code2, Cpu, Trophy, Gamepad2];
 
 export function AboutSection() {
   return (
     <section id="about" className="scroll-mt-20 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Narrative Column */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -17,15 +20,36 @@ export function AboutSection() {
           >
             <SectionHeader index="01." title="About Me" />
 
-            <p className="mt-6 text-lg font-medium leading-relaxed text-zinc-200">
+            <p className="mt-6 text-lg font-medium leading-relaxed text-zinc-100">
               {PROFILE.aboutLead}
             </p>
             <p className="mt-4 text-base leading-relaxed text-zinc-400">
               {PROFILE.aboutBody}
             </p>
+
+            <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-white/[0.08] pt-6">
+              <div>
+                <dt className="text-xs text-zinc-500">University</dt>
+                <dd className="mt-1 text-sm font-medium text-zinc-200">{PROFILE.university}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-zinc-500">Location</dt>
+                <dd className="mt-1 text-sm font-medium text-zinc-200">{PROFILE.location}</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-zinc-500">Specialization</dt>
+                <dd className="mt-1 text-sm font-medium text-zinc-200">AI &amp; ML</dd>
+              </div>
+              <div>
+                <dt className="text-xs text-zinc-500">Graduation</dt>
+                <dd className="mt-1 font-mono text-sm font-medium text-indigo-300 tabular-nums">
+                  {PROFILE.expectedGraduation}
+                </dd>
+              </div>
+            </dl>
           </motion.div>
 
-          {/* Interests & Mindset Hairline Grid */}
+          {/* Interests & Mindset Cards Grid */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -33,25 +57,33 @@ export function AboutSection() {
             transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <div className="grid grid-cols-1 gap-x-10 gap-y-8 border-t border-white/[0.08] pt-8 sm:grid-cols-2 lg:border-t-0 lg:pt-0">
-              {PROFILE.interests.map((interest, idx) => (
-                <div
-                  key={interest.title}
-                  className="border-t border-white/[0.08] pt-5"
-                >
-                  <div className="flex items-baseline gap-2.5">
-                    <span className="font-mono text-xs text-zinc-500 tabular-nums">
-                      0{idx + 1}
-                    </span>
-                    <h3 className="font-display text-lg font-semibold text-zinc-100">
-                      {interest.title}
-                    </h3>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {PROFILE.interests.map((interest, idx) => {
+                const Icon = INTEREST_ICONS[idx % INTEREST_ICONS.length];
+                return (
+                  <div
+                    key={interest.title}
+                    className="portfolio-card-interactive flex flex-col justify-between rounded-2xl p-6 hover:-translate-y-0.5"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-indigo-400/20 bg-indigo-500/10 text-indigo-300">
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <span className="font-mono text-xs text-zinc-500 tabular-nums">
+                          0{idx + 1}
+                        </span>
+                      </div>
+                      <h3 className="mt-4 font-display text-lg font-semibold text-zinc-100">
+                        {interest.title}
+                      </h3>
+                    </div>
+                    <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
+                      {interest.detail}
+                    </p>
                   </div>
-                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
-                    {interest.detail}
-                  </p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </motion.div>
         </div>

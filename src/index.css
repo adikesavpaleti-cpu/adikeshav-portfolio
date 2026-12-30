@@ -4,20 +4,21 @@
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-canvas: #070709;
-  --color-surface: #101014;
-  --color-surface-raised: #16161c;
-  --color-accent: #F2B705;
-  --color-accent-hover: #FFD043;
+  --color-canvas: #0B0D12;
+  --color-surface: #11141C;
+  --color-surface-raised: #171B26;
+  --color-accent: #6366F1;
+  --color-accent-soft: #818CF8;
+  --color-accent-hover: #7578F7;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #070709;
+    background-color: #0B0D12;
     color: #f4f4f5;
     font-family: var(--font-sans);
-    letter-spacing: 0.01em;
+    letter-spacing: 0.005em;
   }
 
   h1,
@@ -29,9 +30,38 @@
   }
 
   :focus-visible {
-    outline: 2px solid #F2B705;
+    outline: 2px solid #818CF8;
     outline-offset: 3px;
   }
+}
+
+.portfolio-card {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #11141C;
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+    0 18px 40px -24px rgba(0, 0, 0, 0.85);
+}
+
+.portfolio-card-interactive {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #11141C;
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.04) inset,
+    0 18px 40px -24px rgba(0, 0, 0, 0.85);
+  transition:
+    border-color 180ms ease,
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms ease,
+    background-color 180ms ease;
+}
+
+.portfolio-card-interactive:hover {
+  border-color: rgba(129, 140, 248, 0.34);
+  background-color: #141823;
+  box-shadow:
+    0 1px 0 0 rgba(129, 140, 248, 0.14) inset,
+    0 22px 48px -22px rgba(24, 30, 65, 0.65);
 }
 
 @keyframes editorial-marquee {
